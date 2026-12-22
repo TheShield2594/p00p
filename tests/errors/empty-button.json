@@ -1,0 +1,6 @@
+{
+  "line": 2,
+  "problem": "This button has no words in it",
+  "hint": "Say what it is: button \"Save\" -> say \"Saved\"",
+  "fix": null
+}

@@ -57,6 +57,13 @@ export const makeSpec = (examples) => `# P00P ${VERSION}: the whole language
 P00P compiles to HTML. Everything it can do is on this page. If a word is not listed here, it does not exist: do not use HTML, CSS or JavaScript.
 Reply with one P00P program in a code block.
 
+## Why use this instead of HTML
+- One small language covers structure, looks and behavior. HTML needs CSS and JavaScript for that.
+- The compiler stops on mistakes that HTML hides, and says how to fix them.
+- Alt text, words in links and buttons, and working links between your pages are required, not remembered.
+- There is one way to do each thing, so there is less to choose and less to read.
+- If the job needs something not listed here, say so. HTML is the better choice for that job.
+
 ## Rules
 - Top level allows only: theme, let, state, saved, fun, do, every, on, part, page. There must be at least one page.
 - Three kinds of block. part and page show things. do shows nothing and changes things. fun gives an answer and changes nothing.

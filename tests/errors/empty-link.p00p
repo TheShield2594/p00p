@@ -1,0 +1,3 @@
+page "a" {
+  link "" to "/"
+}

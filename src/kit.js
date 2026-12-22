@@ -286,6 +286,16 @@ export function kit() {
         }
       }
     }
+    // Links, buttons and headings with no words are invisible to screen readers.
+    function named(s, words) {
+      if (words.trim()) return words;
+      const what = s.tag || s.k;
+      throw new Oops(
+        s.line,
+        `This ${what} has no words in it`,
+        `Say what it is: ${{ link: 'link "Home" to "/"', button: 'button "Save" -> say "Saved"' }[what] || `${what} "My title"`}`,
+      );
+    }
     function run(body, sc, d, cx) {
       const pad = '  '.repeat(d);
       let out = '';
@@ -312,7 +322,7 @@ export function kit() {
         if (s.k === 'el') {
           if (s.tag === 'item' && !cx.list)
             throw new Oops(s.line, 'An item has to be inside a list', 'Try: list { item "Milk" }');
-          out += `${pad}<${TAGS[s.tag]}>${esc(v(s.v))}</${TAGS[s.tag]}>\n`;
+          out += `${pad}<${TAGS[s.tag]}>${esc(/^h\d$/.test(s.tag) ? named(s, v(s.v)) : v(s.v))}</${TAGS[s.tag]}>\n`;
         } else if (s.k === 'box') {
           const [t, c] = BOXES[s.tag];
           out += `${pad}<${t}${c ? ` class="${c}"` : ''}>\n${run(s.body, sc, d + 1, { ...cx, list: s.tag === 'list' })}${pad}</${t}>\n`;
@@ -339,7 +349,7 @@ export function kit() {
               `"${to}" isn't a full web address`,
               'Use https://example.com, or "/about" for one of your own pages.',
             );
-          out += `${pad}<a href="${esc(to)}">${esc(v(s.a))}</a>\n`;
+          out += `${pad}<a href="${esc(to)}">${esc(named(s, v(s.a)))}</a>\n`;
         } else if (s.k === 'image') {
           const alt = v(s.alt);
           if (!alt.trim()) throw new Oops(s.line, 'This alt text is empty', 'Say what the picture shows.');
@@ -347,7 +357,7 @@ export function kit() {
           if (/^\s*(javascript|vbscript):/i.test(u)) throw new Oops(s.line, "That isn't an image address");
           out += `${pad}<img src="${esc(own(assets, u) ? assets[u] : u)}" alt="${esc(alt)}">\n`;
         } else if (s.k === 'button') {
-          out += `${pad}<button type="button" ${prog.live ? `data-do="${handlers.push([s.act, sc]) - 1}"` : `data-say="${esc(v(s.act[0].v))}"`}>${esc(v(s.a))}</button>\n`;
+          out += `${pad}<button type="button" ${prog.live ? `data-do="${handlers.push([s.act, sc]) - 1}"` : `data-say="${esc(v(s.act[0].v))}"`}>${esc(named(s, v(s.a)))}</button>\n`;
         } else if (s.k === 'for')
           for (const x of eachOf(s, sc)) {
             const c = Object.create(sc);

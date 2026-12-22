@@ -18,7 +18,7 @@ P00P takes ideas that work in other languages and leaves out what trips people u
 - **Showing, changing and calculating are kept apart.** A `part` shows, a `do` changes, a `fun` works out an answer.
 - **The whole language fits on one page.** Give [SPEC.md](SPEC.md) to any AI and it can write P00P.
 
-It's early (version 0.3), so expect the language to change.
+It's early (version 0.3), so expect the language to change. [WHY.md](WHY.md) covers when to use it instead of HTML, and when not to.
 
 ## Try it
 
