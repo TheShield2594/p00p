@@ -1,0 +1,233 @@
+// Duck Dash: a whole game, written in P00P.
+// Hop over logs and reeds. Grab the bread. Don't get bonked.
+theme "sky"
+
+// Try changing these.
+let jump = 9
+let gravity = 0.5
+let pond = 200
+let duckX = 110
+
+state playing = false
+state duck = newDuck()
+state things = []
+state bread = 0
+state hearts = 3
+state far = 0
+state nextIn = 40
+state pause = 0
+saved best = 0
+
+// ---- Rules ----
+
+fun newDuck() {
+  give { y: 188, fall: 0, hops: 0, safe: 0 }
+}
+
+// The more bread you eat, the faster the pond moves.
+fun pace(eaten) {
+  give min(4 + eaten / 8, 11)
+  check pace(0) == 4
+  check pace(1000) == 11
+}
+
+fun touching(gapX, gapY, reach) {
+  give abs(gapX) < reach and abs(gapY) < reach
+  check touching(10, -10, 20)
+  check not touching(50, 0, 20)
+}
+
+do start() {
+  duck = newDuck()
+  things = []
+  bread = 0
+  hearts = 3
+  nextIn = 40
+  playing = true
+}
+
+// One button does everything. You get two hops per jump.
+do press() {
+  if playing and duck.hops < 2 {
+    duck.fall = 0 - jump
+    duck.hops += 1
+  } else if not playing and pause == 0 {
+    start()
+  }
+}
+
+do bonk() {
+  hearts -= 1
+  duck.safe = 80
+  if hearts == 0 {
+    playing = false
+    pause = 40
+    best = max(best, bread)
+  }
+}
+
+do sendThing() {
+  let kind = pick(["log", "log", "reeds", "bread", "bread", "bread"])
+  let tall = random(20, 110)
+  if kind == "log" {
+    add { kind: kind, x: 540, tall: 34 } to things
+  } else if kind == "reeds" {
+    add { kind: kind, x: 540, tall: 58 } to things
+  } else {
+    add { kind: kind, x: 540, tall: tall } to things
+  }
+  nextIn = random(38, 75)
+}
+
+do moveDuck() {
+  duck.fall += gravity
+  duck.y += duck.fall
+  if duck.y > 188 {
+    duck.y = 188
+    duck.fall = 0
+    duck.hops = 0
+  }
+  duck.safe = max(duck.safe - 1, 0)
+}
+
+do moveThings() {
+  for thing in things {
+    thing.x -= pace(bread)
+    if thing.x < -60 {
+      drop thing from things
+    } else if thing.kind == "bread" {
+      if touching(thing.x - duckX, pond - thing.tall - duck.y, 32) {
+        drop thing from things
+        bread += 1
+      }
+    } else if touching(thing.x - duckX, 0, 30) and duck.y > pond - thing.tall and duck.safe == 0 {
+      bonk()
+    }
+  }
+}
+
+every frame {
+  if playing {
+    far += pace(bread)
+    moveDuck()
+    moveThings()
+    nextIn -= 1
+    if nextIn < 1 {
+      sendThing()
+    }
+  } else {
+    far += 1
+    pause = max(pause - 1, 0)
+  }
+}
+
+on tap { press() }
+on key "space" { press() }
+on key "up" { press() }
+
+// ---- Pictures ----
+
+part Duck() {
+  oval at -20, -4 size 20, 10 color "#f2b81f" turn 35
+  oval at 0, 2 size 50, 28 color "#ffd23f"
+  circle at 17, -15 size 26 color "#ffd23f"
+  triangle at 35, -13 size 12, 14 color "#ff8a1f" turn 90
+  circle at 21, -18 size 5 color "#2b1710"
+  if duck.fall < 0 {
+    oval at -5, -8 size 26, 13 color "#f2b81f" turn 50
+  } else {
+    oval at -4, 3 size 26, 13 color "#f2b81f" turn 8
+  }
+}
+
+part Log() {
+  box at 0, -14 size 54, 30 color "#8a4b2a" round 14
+  box at 4, -20 size 34, 4 color "#a9653d" round 2
+  oval at -20, -14 size 14, 28 color "#e3b083"
+  oval at -20, -14 size 6, 13 color "#b87a4b"
+}
+
+part Reeds() {
+  for reed in [{ x: -14, h: 50 }, { x: 0, h: 60 }, { x: 14, h: 46 }] {
+    box at reed.x, 0 - reed.h / 2 size 4, reed.h color "#2f7d4f" round 2
+    box at reed.x, 0 - reed.h size 10, 24 color "#6b3a22" round 5
+  }
+}
+
+part Bread() {
+  box at 0, 3 size 26, 22 color "#b8672f" round 4
+  oval at 0, -7 size 32, 16 color "#b8672f"
+  box at 0, 3 size 20, 17 color "#ffdf9e" round 3
+  oval at 0, -6 size 25, 11 color "#ffdf9e"
+}
+
+part Heart(x, full) {
+  if full {
+    group at x, 24 {
+      circle at -5, -3 size 12 color "#ff4d6d"
+      circle at 5, -3 size 12 color "#ff4d6d"
+      triangle at 0, 5 size 21, 14 color "#ff4d6d" turn 180
+    }
+  } else {
+    circle at x, 24 size 8 color "#ffffff"
+  }
+}
+
+part Scenery() {
+  box at 240, 135 size 480, 270 color "#8fdcff"
+  circle at 395, 58 size 54 color "#fff0a8"
+  for n in [0, 1, 2] {
+    group at 560 - (far * 0.2 + n * 220) % 660, 50 + n * 18 {
+      oval at 0, 0 size 80, 22 color "#ffffff"
+      oval at -8, -10 size 40, 26 color "#ffffff"
+    }
+  }
+  for n in [0, 1, 2, 3] {
+    oval at 620 - (far * 0.4 + n * 190) % 760, 205 size 260, 120 color "#7ccf8a"
+  }
+  box at 240, 236 size 480, 72 color "#2e9bd6"
+  for n in [0, 1, 2, 3, 4, 5, 6, 7] {
+    oval at 520 - (far + n * 70) % 560, 201 size 78, 10 color "#2e9bd6"
+    oval at 520 - (far * 1.3 + n * 70) % 560, 232 + n % 3 * 12 size 34, 4 color "#7cc8ee"
+  }
+}
+
+part Banner(title, note) {
+  box at 240, 118 size 330, 104 color "#35190f" round 18
+  words title at 240, 98 size 34 color "#ffe14d"
+  words note at 240, 138 size 16 color "#ffffff"
+}
+
+page "Duck Dash" {
+  h1 "Duck Dash"
+  stage 480 by 270, alt: "A duck swimming past logs and reeds. {bread} bread, {hearts} hearts left." {
+    Scenery()
+    for thing in things {
+      if thing.kind == "log" {
+        group at thing.x, pond { Log() }
+      } else if thing.kind == "reeds" {
+        group at thing.x, pond + 4 { Reeds() }
+      } else {
+        group at thing.x, pond - thing.tall + wave(far / 25) * 4 turn wave(far / 30) * 10 { Bread() }
+      }
+    }
+    if duck.safe % 12 < 7 {
+      group at duckX, duck.y + wave(far / 20) * 2 turn duck.fall * 3 { Duck() }
+    }
+    box at 240, 254 size 480, 34 color "#2489c2"
+    for n in [1, 2, 3] {
+      Heart(n * 28, hearts >= n)
+    }
+    words "Bread {bread}" at 420, 24 size 20 color "#35190f"
+    if not playing and hearts == 0 {
+      Banner("Bonked!", "{bread} bread. Tap or press space to go again.")
+    } else if not playing {
+      Banner("Duck Dash", "Tap or press space to hop.")
+    }
+  }
+  row {
+    button "Hop" -> press()
+    text "Best so far: {best}"
+  }
+  text "Hop over logs and reeds, and tap again in the air for a second hop. The pond speeds up as you eat."
+}

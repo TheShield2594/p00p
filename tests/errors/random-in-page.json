@@ -1,0 +1,6 @@
+{
+  "line": 2,
+  "problem": "random can only be used where things happen",
+  "hint": "Use it in a state, do, every, on or button. Pages, parts, lets and funs must give the same answer every time.",
+  "fix": null
+}

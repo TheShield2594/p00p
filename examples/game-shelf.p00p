@@ -1,0 +1,30 @@
+// Change anything. The page updates as you type.
+theme "pink"
+
+let games = [
+  { name: "Moon Golf", cover: "golf.svg", hours: 12 },
+  { name: "Toast Rush", cover: "toast.svg", hours: 3 },
+  { name: "Duck Dash", cover: "duck.svg", hours: 27 }
+]
+
+part Game(g) {
+  card {
+    image g.cover, alt: "{g.name} cover art"
+    h2 "{g.name}"
+    if g.hours > 10 {
+      text "{g.hours} hours. A favorite!"
+    } else {
+      text "{g.hours} hours so far."
+    }
+    button "Play" -> say "Starting {g.name}..."
+  }
+}
+
+page "My games" {
+  h1 "My games"
+  row {
+    for game in games {
+      Game(game)
+    }
+  }
+}

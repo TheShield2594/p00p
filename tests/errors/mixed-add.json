@@ -1,0 +1,6 @@
+{
+  "line": 2,
+  "problem": "\"+\" is only for adding numbers",
+  "hint": "To join text, put values in braces: \"You have {count} games\".",
+  "fix": null
+}

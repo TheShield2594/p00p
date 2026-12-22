@@ -1,0 +1,6 @@
+{
+  "line": 3,
+  "problem": "\"n\" can't change while the page is being drawn",
+  "hint": "Change it in a button, a do, an every or an on.",
+  "fix": null
+}

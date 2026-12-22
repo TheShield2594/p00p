@@ -1,0 +1,10 @@
+{
+  "line": 1,
+  "problem": "This \"page\" is never closed",
+  "hint": "Add a } where it should end.",
+  "fix": {
+    "do": "append",
+    "text": "}",
+    "label": "Add } at the end"
+  }
+}

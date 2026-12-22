@@ -1,0 +1,4 @@
+let g = { name: "x" }
+page "a" {
+  text g.nmae
+}

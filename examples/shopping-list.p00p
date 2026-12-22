@@ -1,0 +1,14 @@
+theme "lemon"
+
+let food = ["Bread", "Butter", "Jam"]
+let guests = 4
+
+page "Shopping" {
+  h1 "Shopping list"
+  text "Two slices each, so {guests * 2} slices."
+  list {
+    for thing in food {
+      item thing
+    }
+  }
+}

@@ -1,0 +1,3 @@
+page "a" {
+  link "x" to "javascript:alert(1)"
+}

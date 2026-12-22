@@ -1,0 +1,6 @@
+{
+  "line": 2,
+  "problem": "This link has no words in it",
+  "hint": "Say what it is: link \"Home\" to \"/\"",
+  "fix": null
+}

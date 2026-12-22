@@ -1,0 +1,17 @@
+// The smallest page that changes.
+theme "lemon"
+
+state score = 0
+saved best = 0
+
+page "Counter" {
+  h1 "Score: {score}"
+  text "Best ever: {best}"
+  row {
+    button "Add one" -> {
+      score += 1
+      best = max(best, score)
+    }
+    button "Start over" -> score = 0
+  }
+}

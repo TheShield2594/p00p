@@ -1,0 +1,10 @@
+{
+  "line": 2,
+  "problem": "This link goes nowhere: there is no page at /nope",
+  "hint": "Your pages: /. Add one with: page \"Title\" at \"/nope\" { }",
+  "fix": {
+    "do": "append",
+    "text": "\npage \"nope\" at \"/nope\" {\n  h1 \"nope\"\n}",
+    "label": "Add a /nope page"
+  }
+}
