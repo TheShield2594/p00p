@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P00P playground</title>
+<meta name="claude:search" content="A live playground for P00P, a small made-up language for web pages and simple games. It opens on Duck Dash, a playable hopping-duck game written in P00P, with the code on one side and the running game on the other. Edit it, switch examples, or copy the finished HTML. Pink and chocolate brown with a soft-swirl mascot. Also: code editor, HTML alternative, toy compiler, endless runner.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=JetBrains+Mono:wght@400;700&family=Rubik:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffb0d0,#34131f);--ink:light-dark(#35160f,#ffdbe9);--choc:#35190f;--choc2:#4b271a;--milk:#ffeadf;--pop:#ffe14d;--low:light-dark(#fff,#210c13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Baloo 2",Rubik,sans-serif;font-weight:800;line-height:1.05;margin:0}
+button,select{font:600 16px Rubik,system-ui,sans-serif;min-height:44px;border:0;border-radius:12px;padding:0 16px;cursor:pointer;background:var(--choc);color:var(--milk)}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+code,pre,textarea{font-family:"JetBrains Mono",ui-monospace,monospace}
+.w{max-width:1240px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding-block:14px}
+header svg{width:74px;flex:none}header h1{font-size:46px}header p{margin:0;max-width:34ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+</style>
+<header><div class="w">
+<svg viewBox="0 0 100 92" aria-hidden="true"><path d="M14 88C-4 86 0 62 18 62 12 46 26 42 32 42 28 26 48 26 50 4 68 12 74 28 66 40 80 40 88 52 80 62 100 62 104 86 86 88Z" fill="#7a4128"/><path d="M20 62c18 8 44 6 60 0M33 42c10 5 24 4 33-2" fill="none" stroke="#4b271a" stroke-width="4" stroke-linecap="round"/><path d="M52 14c6 4 8 10 7 16" fill="none" stroke="#b87350" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="60" r="7" fill="#fff"/><circle cx="62" cy="60" r="7" fill="#fff"/><circle cx="39" cy="61" r="3.5" fill="#35190f"/><circle cx="61" cy="61" r="3.5" fill="#35190f"/><path d="M39 74q11 10 22 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+<div><h1>P00P</h1><p>Web pages and small games without the HTML mess.</p></div>
+<div class="tools"><select id="ex" aria-label="Example"></select><button id="reset">Reset</button><button id="ai">Copy for AI</button><button id="copy">Copy HTML</button></div>
+</div></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);height:max(480px,calc(100vh - 170px));max-width:1500px;margin:auto}
+.ed,.out{display:flex;flex-direction:column;overflow:hidden}
+.ed{background:var(--choc);color:var(--milk)}
+.code{flex:1;display:grid;grid-template-columns:46px minmax(0,1fr);overflow:hidden}
+.code pre,.code textarea{margin:0;padding:14px 12px;font-size:14px;line-height:22px;white-space:pre;tab-size:2;letter-spacing:0;border:0}
+#nums{overflow:hidden;text-align:right;color:#c99a85;padding-inline:0 8px;user-select:none}
+#nums b{color:var(--choc);background:var(--pop);border-radius:4px;padding:0 3px}
+.lay{position:relative;overflow:hidden}
+.lay pre,.lay textarea{position:absolute;inset:0;width:100%;height:100%}
+#hl{overflow:hidden;pointer-events:none}
+#src{background:none;color:transparent;caret-color:var(--pop);resize:none;overflow:auto;outline:0}
+#src::selection{background:#ffb0d055}
+.lay:focus-within{box-shadow:inset 0 0 0 2px var(--pop)}
+#hl .bad{background:#8c2f3a;display:inline-block;min-width:100%}
+.k{color:#ff9cc6;font-weight:700}.s{color:#ffe58a}.p{color:#8fe3d0;font-weight:700}.n{color:#ffb27a}.c{color:#c99a85}
+#msg{padding:12px 16px;background:var(--choc2);min-height:74px;font-size:15px}
+#msg.err{background:var(--pop);color:var(--choc)}#msg b{display:block}#msg p{margin:0}#msg div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#msg .go{background:#b3124f;color:#fff}
+.out{background:#fff;color:#241510}
+.tabs{display:flex;gap:4px;align-items:center;background:var(--choc2);padding:4px 8px}
+.tabs button{background:none}.tabs button[aria-selected=true]{background:var(--milk);color:var(--choc)}
+#addr{margin-left:auto;color:var(--milk);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view{flex:1;overflow:auto}#html{flex:1;margin:0;padding:14px;overflow:auto;font-size:13px;line-height:1.6}
+[hidden],.wide .ed{display:none!important}main.wide{grid-template-columns:minmax(0,1fr)}.tabs button{padding:0 12px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pop);color:var(--choc);font-weight:600;padding:12px 20px;border-radius:14px;max-width:88vw;box-shadow:0 6px 0 #35190f}
+@media(max-width:640px){main{grid-template-columns:minmax(0,1fr);height:auto}.ed{height:480px}.out{height:560px;order:-1}.code pre,.code textarea{font-size:16px;line-height:24px}.tools{margin:0;width:100%}.tools select{flex:1 1 100%}.tools button{flex:1}}
+</style>
+<main>
+<section class="ed" aria-label="Code"><div class="code"><pre id="nums" aria-hidden="true"></pre><div class="lay"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="P00P code. Tab indents; press Escape, then Tab, to leave."></textarea></div></div><div id="msg" role="status"></div></section>
+<section class="out" aria-label="Output"><div class="tabs" role="tablist"><button id="tr" role="tab" aria-selected="true">Result</button><button id="th" role="tab" aria-selected="false">HTML</button><button id="big" aria-pressed="false">Hide code</button><span id="addr"></span></div><div id="view"></div><pre id="html" tabindex="0" hidden></pre></section>
+</main><div id="toast" role="status" hidden></div>
+<style>
+.ref{background:var(--low);padding-block:clamp(32px,5vw,64px)}.ref h2{font-size:34px;margin-bottom:6px}
+.ref dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 36px;margin:26px 0 0}
+.ref dt code{display:block;background:var(--choc);color:var(--milk);padding:12px 14px;border-radius:12px;font-size:14px;white-space:pre-wrap}
+.ref dd{margin:8px 0 0}
+</style>
+<section class="ref"><div class="w"><h2>The whole language</h2><p>This is all of version <!--VERSION-->. If you know this list, you know P00P. Copy for AI gives any chatbot the same list, so it can write P00P for you.</p><dl id="ref"></dl></div></section>
+
+<script id="compiler">/*COMPILER*/</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=P00P.esc;
+const FILES=/*FILES*/{},EX=/*EXAMPLES*/{},{REF,SPEC}=P00P;
+$('ref').innerHTML=REF.map(([c,d])=>`<div><dt><code>${esc(c)}</code></dt><dd>${esc(d)}</dd></div>`).join('');
+$('ex').innerHTML=Object.keys(EX).map(k=>`<option>${k}</option>`).join('');
+const src=$('src'),root=$('view').attachShadow({mode:'open'}),KW=new RegExp(`(//.*)|("(?:\\\\.|[^"\\\\])*"?)|\\b(${[...P00P.WORDS,...P00P.TOP,'else','in','to','at','say','alt','by','size','color','turn','round','frame','second','seconds','tap','key','give','check','add','drop','from','and','or','not','true','false'].join('|')})\\b(?!\\s*:(?!\\s*"[^"]*"\\s*$))|\\b([A-Z]\\w*)|\\b(\\d[\\d.]*)`,'g');
+const FIRST='Duck Dash (a whole game)';let live=null,cur=FIRST,drafts={},path='/',good=null,undo=null,timer;
+const store={get(){try{return JSON.parse(localStorage.getItem('p00p'))||{}}catch{return{}}},set(){try{localStorage.setItem('p00p',JSON.stringify({cur,drafts,v:3}))}catch{}}};
+const paint=l=>{let o='',at=0;for(const m of l.matchAll(KW)){o+=esc(l.slice(at,m.index));o+=`<span class="${m[1]?'c':m[2]?'s':m[3]?'k':m[4]?'p':'n'}">${esc(m[0])}</span>`;at=m.index+m[0].length}return o+esc(l.slice(at))};
+function lines(bad){const L=src.value.split('\n');$('hl').innerHTML=L.map((l,i)=>i+1===bad?`<span class="bad">${paint(l)||' '}</span>`:paint(l)).join('\n')+'\n\n';$('nums').innerHTML=L.map((_,i)=>i+1===bad?`<b>${i+1}</b>`:i+1).join('\n')+'\n\n';sync()}
+function sync(){$('hl').scrollTop=$('nums').scrollTop=src.scrollTop;$('hl').scrollLeft=src.scrollLeft}
+let box=null;try{box=localStorage}catch{}
+function show(){
+  const p=good.pages.find(p=>p.path===path)||good.pages[0];path=p.path;
+  root.innerHTML=`<style>*{box-sizing:border-box}:focus-visible{outline:3px solid #241510;outline-offset:2px}${P00P.css(good.theme,'.page')}</style><div class="page">${p.body}</div>`;
+  live?.stop();live=good.live?P00P.mount(root.querySelector('.page'),good.prog,path,{assets:FILES,store:box,say:toast,fail:oops}):null;
+  for(const a of root.querySelectorAll('a'))if(/^https?:/i.test(a.getAttribute('href'))){a.target='_blank';a.rel='noopener'}
+  $('html').textContent=p.html;$('addr').textContent=`${p.title} (${p.file})`;
+}
+const count=s=>s.split('\n').filter(l=>l.trim()).length;
+function oops(e){
+  const m=$('msg');
+  if(e.line===undefined){m.className='err';m.innerHTML='<b>P00P itself broke on this one.</b><p>That is a bug in the compiler, not your code.</p>';console.error(e);lines(0);return}
+  lines(e.line);m.className='err';m.innerHTML=`<b>Line ${e.line}: ${esc(e.message)}</b><p>${esc(e.hint)}</p><div>${e.fix?`<button class="go" id="fix">${esc(e.fix.label)}</button>`:''}<button id="cperr">Copy error for AI</button></div>`;
+    if(e.fix)$('fix').onclick=()=>{
+      const top=src.scrollTop,now=P00P.applyFix(src.value,e.line,e.fix);if(now===src.value)return toast('That fix did not fit. Try it by hand.');
+      src.focus();src.select();put(now);
+      let at=now.length;if(e.fix.do!=='append'){const L=now.split('\n');at=L.slice(0,e.line).join('\n').length;if(e.fix.do==='endline')at=L.slice(0,e.line-1).join('\n').length+(e.line>1)+L[e.line-1].lastIndexOf('""')+1}
+      src.setSelectionRange(at,at);src.scrollTop=e.fix.do==='append'?src.scrollHeight:top;clearTimeout(timer);build();
+    };
+    $('cperr').onclick=()=>copy(JSON.stringify({ok:false,line:e.line,code:src.value.split('\n')[e.line-1],problem:e.message,hint:e.hint,fix:e.fix},null,2)+'\n\nFull source:\n'+src.value,'Copied the error and your code');
+}
+function build(){
+  const m=$('msg');
+  try{good=P00P.compile(src.value,FILES)}catch(e){return oops(e)}
+  lines(0);m.className='';
+  const n=good.pages.length,c=good.checks,L=count(src.value);
+  m.innerHTML=`<b>It works!</b><p>${L} lines of P00P made ${n} ${good.live?'live ':''}page${n>1?'s':''}${good.live?'':` and ${good.pages.reduce((t,p)=>t+count(p.html),0)} lines of HTML and CSS`}.${c?` ${c} check${c>1?'s':''} passed.`:''}</p>`;
+  show();
+}
+function changed(){drafts[cur]=src.value;undo=null;$('reset').textContent='Reset';store.set();lines(0);clearTimeout(timer);timer=setTimeout(build,180)}
+function open(k){clearTimeout(timer);cur=EX[k]?k:FIRST;$('ex').value=cur;src.value=drafts[cur]??EX[cur];path='/';undo=null;$('reset').textContent='Reset';src.scrollTop=src.scrollLeft=0;good=null;live?.stop();live=null;$('html').textContent='';$('addr').textContent='';root.innerHTML='<p style="font:17px system-ui;padding:24px">Your page shows up here once the code works.</p>';build();store.set()}
+let tt;const toast=s=>{const t=$('toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2600)};
+src.addEventListener('input',changed);src.addEventListener('scroll',sync);
+let free=false;
+const put=s=>{if(!document.execCommand('insertText',false,s)){src.setRangeText(s,src.selectionStart,src.selectionEnd,'end');changed()}};
+src.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){free=true;return}
+  if(e.key==='Tab'&&!e.shiftKey&&!free){e.preventDefault();put('  ')}
+  else if(e.key==='Enter'&&!e.isComposing&&!e.ctrlKey&&!e.metaKey){e.preventDefault();const l=src.value.slice(0,src.selectionStart).split('\n').pop();put('\n'+l.match(/^ */)[0]+(/[{[]\s*$/.test(l)?'  ':''))}
+  if(e.key!=='Shift')free=false;
+});
+$('ex').onchange=e=>open(e.target.value);
+$('reset').onclick=()=>{if(undo!==null){src.value=undo;undo=null;drafts[cur]=src.value;$('reset').textContent='Reset'}else{undo=src.value;src.value=EX[cur];delete drafts[cur];$('reset').textContent='Undo reset'}store.set();build()};
+const copy=async(t,done)=>{try{await navigator.clipboard.writeText(t);toast(done)}catch{toast('Copy was blocked by the browser.')}};
+$('copy').onclick=()=>good?copy($('html').textContent,`Copied ${good.pages.find(p=>p.path===path).file}`):toast('Fix the code first, then copy.');
+$('ai').onclick=()=>copy(SPEC,'Copied. Paste it into any AI, then ask for a page.');
+const tab=h=>{$('html').hidden=!h;$('view').hidden=h;$('th').setAttribute('aria-selected',h);$('tr').setAttribute('aria-selected',!h)};
+$('big').onclick=()=>{const w=document.querySelector('main').classList.toggle('wide');$('big').textContent=w?'Show code':'Hide code';$('big').setAttribute('aria-pressed',w)};
+$('tr').onclick=()=>tab(false);$('th').onclick=()=>tab(true);
+root.addEventListener('click',e=>{const b=e.target.closest('[data-say]'),a=e.target.closest('a');if(b)toast(b.dataset.say);const p=a&&good.pages.find(p=>p.file===a.getAttribute('href'));if(p){e.preventDefault();path=p.path;show();$('view').scrollTop=0}});
+const start=d=>{const s=d?.drafts?d:store.get();drafts=s.drafts&&typeof s.drafts==='object'?s.drafts:{};open(s.v===3?s.cur:FIRST)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({cur,drafts,v:3}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>

@@ -1,0 +1,20 @@
+{
+  "name": "p00p",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A small language you and your AI can both read. It makes web pages and simple games.",
+  "type": "module",
+  "bin": {
+    "p00p": "src/cli.js"
+  },
+  "exports": "./src/compiler.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test tests/run.test.js",
+    "test:update": "UPDATE=1 node --test tests/run.test.js",
+    "spec": "node scripts/build-spec.js",
+    "playground": "node scripts/build-playground.js"
+  }
+}

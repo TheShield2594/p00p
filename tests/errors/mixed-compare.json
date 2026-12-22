@@ -1,0 +1,6 @@
+{
+  "line": 2,
+  "problem": "This compares text with a number",
+  "hint": "They can never be equal. Numbers have no quotes: 5, not \"5\".",
+  "fix": null
+}

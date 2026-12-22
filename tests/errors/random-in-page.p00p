@@ -1,0 +1,3 @@
+page "a" {
+  text random(1, 6)
+}

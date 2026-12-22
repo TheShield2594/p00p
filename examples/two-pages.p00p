@@ -1,0 +1,24 @@
+theme "mint"
+
+let name = "The Duck Pond"
+
+// One part, used on every page.
+part Top(title) {
+  nav {
+    link "Home" to "/"
+    link "About" to "/about"
+  }
+  h1 "{title}"
+}
+
+page "{name}" at "/" {
+  Top(name)
+  image "duck.svg", alt: "A yellow duck on the water"
+  text "Welcome! Click About to visit page two."
+}
+
+page "About {name}" at "/about" {
+  Top("About us")
+  text "We are mostly ducks."
+  quote "Quack."
+}

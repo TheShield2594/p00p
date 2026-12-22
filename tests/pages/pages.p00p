@@ -1,0 +1,9 @@
+page "Home" {
+  nav { link "About" to "/about" link "Web" to "https://example.com" }
+  image "cat.jpg", alt: "A cat"
+  button "Hi" -> say "Hello"
+}
+page "About" at "/about" {
+  row { card { quote "Hm" } }
+  footer { link "Home" to "/" }
+}

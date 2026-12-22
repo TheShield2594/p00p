@@ -1,0 +1,14 @@
+let pets = [{ name: "Rex", age: 9 }, { name: "Mo", age: 2 }]
+part Pet(p) {
+  item "{p.name}"
+  if p.age > 5 and not (p.name == "Mo") {
+    item "old"
+  } else if p.age == 2 {
+    item "young"
+  }
+}
+page "Loops" {
+  list {
+    for p in pets { Pet(p) }
+  }
+}

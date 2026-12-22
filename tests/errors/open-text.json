@@ -1,0 +1,9 @@
+{
+  "line": 2,
+  "problem": "This text never ends",
+  "hint": "Add a closing \" at the end of it.",
+  "fix": {
+    "do": "endquote",
+    "label": "Add the closing quote"
+  }
+}

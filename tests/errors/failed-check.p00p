@@ -1,0 +1,5 @@
+fun double(n) {
+  give n * 3
+  check double(4) == 8
+}
+page "a" { }

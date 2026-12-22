@@ -1,0 +1,6 @@
+state n = 1
+fun f() {
+  n = 2
+  give n
+}
+page "a" { }

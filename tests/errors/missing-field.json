@@ -1,0 +1,11 @@
+{
+  "line": 3,
+  "problem": "\"g\" has no \"nmae\"",
+  "hint": "Did you mean \"name\"?",
+  "fix": {
+    "do": "replace",
+    "old": "nmae",
+    "new": "name",
+    "label": "Change to name"
+  }
+}

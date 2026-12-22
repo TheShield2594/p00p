@@ -1,0 +1,9 @@
+// This has 3 mistakes. Fix them one at a time.
+theme "sky"
+
+page "Oops" {
+  h1 "Can you fix me?"
+  txet "This word is spelled wrong."
+  image "toast.svg"
+  link "Contact" to "/contact"
+}

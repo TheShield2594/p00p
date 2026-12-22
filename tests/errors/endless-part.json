@@ -1,0 +1,6 @@
+{
+  "line": 2,
+  "problem": "A keeps using itself forever",
+  "hint": "Take it out of its own block.",
+  "fix": null
+}

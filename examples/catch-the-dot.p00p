@@ -1,0 +1,42 @@
+// A tiny game: tap the button when the dot is in the green.
+theme "mint"
+
+state x = 20
+state speed = 4
+state score = 0
+
+fun inGreen(place) {
+  give abs(place - 200) < 40
+  check inGreen(200)
+  check not inGreen(20)
+}
+
+do grab() {
+  if inGreen(x) {
+    score += 1
+    say "Got it!"
+  } else {
+    score = 0
+    say "Missed."
+  }
+}
+
+every frame {
+  x += speed
+  if x > 380 or x < 20 {
+    speed = 0 - speed
+  }
+}
+
+on tap { grab() }
+on key "space" { grab() }
+
+page "Catch the dot" {
+  h1 "Score: {score}"
+  stage 400 by 120, alt: "A dot sliding past a green zone. Score {score}." {
+    box at 200, 60 size 400, 120 color "#35190f"
+    box at 200, 60 size 80, 120 color "#3fbf7f"
+    circle at x, 60 size 32 color "#ffe14d"
+  }
+  button "Grab" -> grab()
+}

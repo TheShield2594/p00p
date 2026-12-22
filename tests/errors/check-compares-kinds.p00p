@@ -1,0 +1,6 @@
+state n = 1
+fun f() {
+  give 1
+  check n == "x"
+}
+page "a" { }

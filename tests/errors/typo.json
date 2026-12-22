@@ -1,0 +1,11 @@
+{
+  "line": 2,
+  "problem": "P00P doesn't have a word \"txet\"",
+  "hint": "Did you mean \"text\"?",
+  "fix": {
+    "do": "replace",
+    "old": "txet",
+    "new": "text",
+    "label": "Change to text"
+  }
+}

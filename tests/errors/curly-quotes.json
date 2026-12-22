@@ -1,0 +1,9 @@
+{
+  "line": 1,
+  "problem": "P00P doesn't know the character “",
+  "hint": "Use straight double quotes: \"like this\".",
+  "fix": {
+    "do": "quotes",
+    "label": "Fix the quotes"
+  }
+}

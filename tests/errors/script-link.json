@@ -1,0 +1,6 @@
+{
+  "line": 2,
+  "problem": "\"javascript:alert(1)\" isn't a full web address",
+  "hint": "Use https://example.com, or \"/about\" for one of your own pages.",
+  "fix": null
+}

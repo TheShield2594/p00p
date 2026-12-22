@@ -1,0 +1,10 @@
+{
+  "line": 2,
+  "problem": "This image has no alt text",
+  "hint": "Say what it shows, for people who can't see it: image \"cat.jpg\", alt: \"A sleepy cat\"",
+  "fix": {
+    "do": "endline",
+    "text": ", alt: \"\"",
+    "label": "Add alt text"
+  }
+}

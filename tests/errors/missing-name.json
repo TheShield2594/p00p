@@ -1,0 +1,11 @@
+{
+  "line": 3,
+  "problem": "Nothing is called \"gmaes\" here",
+  "hint": "Did you mean \"games\"?",
+  "fix": {
+    "do": "replace",
+    "old": "gmaes",
+    "new": "games",
+    "label": "Change to games"
+  }
+}

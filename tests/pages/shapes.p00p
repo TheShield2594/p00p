@@ -1,0 +1,11 @@
+state lit = true
+page "Shapes" {
+  stage 100 by 50, alt: "Shapes" {
+    box at 50, 25 size 100, 50 color "navy" round 4
+    group at 20, 20 turn 45 { circle at 0, 0 size 10 color "gold" }
+    oval at 50, 25 size 20, 10 color "#fff"
+    triangle at 70, 25 size 10 color "tan" turn 90
+    if lit { words "On" at 80, 10 size 8 color "white" }
+  }
+  button "Flip" -> lit = not lit
+}

@@ -1,0 +1,6 @@
+{
+  "line": 2,
+  "problem": "\"circle\" has to be on a stage",
+  "hint": "Try: stage 400 by 200, alt: \"What it shows\" { }",
+  "fix": null
+}

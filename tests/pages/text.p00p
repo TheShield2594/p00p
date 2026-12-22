@@ -1,0 +1,7 @@
+let price = 5
+let name = "<Sam> & co"
+page "Text for {name}" {
+  h1 "Hi {name}"
+  text "{price * 2} dollars, not \{price}"
+  text 0.1 + 0.2
+}

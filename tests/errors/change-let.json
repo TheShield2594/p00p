@@ -1,0 +1,6 @@
+{
+  "line": 3,
+  "problem": "\"n\" can't change",
+  "hint": "Things that change start with state instead of let.",
+  "fix": null
+}
